@@ -74,7 +74,7 @@ export let products = [];
 
 export function loadProductsFetch()
 {
-  const promise = fetch("https://supersimplebackend.dev/products").then((response) => {
+  const promise = fetch("https://supersimplebackendfuck.dev/products").then((response) => {
     return response.json();
   }).then((productData) => { //we get productData because javascript automatically passes its resolve value to the next then
     products = productData.map((productDetails) => {
@@ -86,6 +86,8 @@ export function loadProductsFetch()
       
       return new Product(productDetails);
     });
+  }).catch(() => {
+    console.log('Something is wrong, Try again!');
   });
   return promise;
 }
@@ -112,12 +114,9 @@ export function loadProducts(fun)
     console.log('error, something is wrong!');
   });
 
-  xhr.open('GET', 'https://supersimplebackendfuck.dev/products');
+  xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
 }
-loadProducts(() => {
-  console.log('resolved');
-});
 
 export function getProduct(id)
 {

@@ -16,6 +16,7 @@ class Product
     this.name = productDetails.name;
     this.rating = productDetails.rating;
     this.priceCents = productDetails.priceCents;
+    this.keywords = productDetails.keywords;
   }
   
   getStarsUrl()
@@ -92,6 +93,7 @@ export function loadProductsFetch()
 export function loadProducts(fun)
 {
   const xhr = new XMLHttpRequest();
+
   xhr.addEventListener('load', () => {
     products = JSON.parse(xhr.response).map((productDetails) => {
       if(productDetails.type === 'clothing')
@@ -105,9 +107,17 @@ export function loadProducts(fun)
     //calling callback function after products is loaded
     fun();;
   });
-  xhr.open('GET', 'https://supersimplebackend.dev/products');
+  
+  xhr.addEventListener('error', () => {
+    console.log('error, something is wrong!');
+  });
+
+  xhr.open('GET', 'https://supersimplebackendfuck.dev/products');
   xhr.send();
 }
+loadProducts(() => {
+  console.log('resolved');
+});
 
 export function getProduct(id)
 {

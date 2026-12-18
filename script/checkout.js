@@ -8,10 +8,9 @@ async function loadPage()
 {
         try{
                 await loadProductsFetch();
-                await new Promise((resovle) => {
-                        throw 'fuck error';
+                await new Promise((resovle, reject) => {
                         loadCart(() => {
-                                resovle();
+                                reject('fuck error');
                         });
                 });
 

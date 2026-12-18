@@ -74,7 +74,7 @@ export let products = [];
 
 export function loadProductsFetch()
 {
-  const promise = fetch("https://supersimplebackendfuck.dev/products").then((response) => {
+  const promise = fetch("https://supersimplebackend.dev/products").then((response) => {
     return response.json();
   }).then((productData) => { //we get productData because javascript automatically passes its resolve value to the next then
     products = productData.map((productDetails) => {

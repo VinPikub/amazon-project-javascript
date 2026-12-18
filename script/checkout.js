@@ -6,15 +6,20 @@ import { loadProductsFetch } from '../data/products.js';
 
 async function loadPage()
 {
-        await loadProductsFetch();
-        await new Promise((resovle) => {
-                loadCart(() => {
-                        resovle();
+        try{
+                await loadProductsFetch();
+                await new Promise((resovle) => {
+                        loadCart(() => {
+                                resovle();
+                        });
                 });
-        });
 
-        renderOrderSummary();
-        renderPaymentSummary();
+                renderOrderSummary();
+                renderPaymentSummary();
+        }
+        catch(error){
+                console.log('error, something gone wrong. Try again!');
+        }
 }
 
 loadPage();

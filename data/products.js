@@ -86,8 +86,6 @@ export function loadProductsFetch()
       
       return new Product(productDetails);
     });
-  }).catch(() => {
-    console.log('Something is wrong, Try again!');
   });
   return promise;
 }

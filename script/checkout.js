@@ -7,9 +7,9 @@ import { loadProductsFetch } from '../data/products.js';
 async function loadPage()
 {
         try{
-                throw 'fuck error';
                 await loadProductsFetch();
                 await new Promise((resovle) => {
+                        throw 'fuck error';
                         loadCart(() => {
                                 resovle();
                         });

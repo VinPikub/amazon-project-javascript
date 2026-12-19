@@ -1,11 +1,12 @@
-        import { cartHomeQuantity, cartQuantityIncrement } from '../data/cartHome.js';
         import {cart} from '../data/cartoop.js';
         import {products, loadProducts} from '../data/products.js';
-
+        import { loadAmazonHeader } from './AmazonHeader/header.js';
+        
         loadProducts(productGrid);
 
         function productGrid()
         {
+            loadAmazonHeader();
             let str = '';
             let selectgrid = document.querySelector('.products-grid');
             products.forEach((item) => {
@@ -72,18 +73,14 @@
             }
 
             let selectaddButt = document.querySelectorAll('.add-to-cart-button');
-            let selectCartQuantity = document.querySelector('.cart-quantity');
-            selectCartQuantity.innerHTML = cartHomeQuantity || '';
-
             selectaddButt.forEach((button) => {
                 button.addEventListener('click', () => {
                     let id = button.dataset.productId; //kebab case become camelCase
                     //let {productId} = button.dataset; //using shortcart
                     let fixSelect = document.querySelector(`.select-${id}`);
                     let count = Number(fixSelect.value);
-                    cartQuantityIncrement();
+
                     cart.addToCart(id, count);
-                    selectCartQuantity.innerHTML = cartHomeQuantity;
                     displayAdded(id);
                 });
             });

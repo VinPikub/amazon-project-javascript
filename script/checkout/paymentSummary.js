@@ -40,8 +40,36 @@
                                     <div class="payment-summary-money">$${formatCurrency(total)}</div>
                                 </div>
 
-                                <button class="place-order-button button-primary">
+                                <button class="place-order-button button-primary place-order-js">
                                     Place your order
                                 </button>`;
             selectPaymentSummary.innerHTML = paymentHtml;
+
+            let selectplaceOrder = document.querySelector('.place-order-js');
+
+            selectplaceOrder.addEventListener('click', async () => {
+                try{
+                        let response = await fetch('https://supersimplebackend.dev/orders', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            cart : cart.cartItems.map((cartItem) => {
+                                return {    
+                                    productId : cartItem.id,
+                                    quantity : cartItem.count,
+                                    deliveryOptionId : cartItem.deliveryId
+                                }
+                            })
+                        })
+                    });
+                    addOrder(response);
+                    cart.removeCartItem();
+                }
+                catch(error){
+                    console.log('Something wrong happened. Try again!');
+                }
+                window.location.href = 'orders.html';
+            })
         }

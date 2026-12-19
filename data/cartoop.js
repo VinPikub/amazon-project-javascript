@@ -55,12 +55,6 @@
                             deliveryId
                         });
                     }
-                    /*
-                    cart.push({
-                            id: id,
-                            count: count,
-                            deliveryId: deliveryId
-                    })*/
                     this.saveToLocal();
                 }
 

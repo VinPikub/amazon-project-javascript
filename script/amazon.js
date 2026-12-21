@@ -82,6 +82,7 @@
 
                     cart.addToCart(id, count);
                     displayAdded(id);
+                    loadAmazonHeader();
                 });
             });
         }

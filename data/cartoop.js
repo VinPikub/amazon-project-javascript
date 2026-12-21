@@ -19,7 +19,7 @@
                                 deliveryId: "2"
                         }
                 ];
-                    //this.saveCartQuantity();
+        
                 }
                 saveToLocal()
                 {

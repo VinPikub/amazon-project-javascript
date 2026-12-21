@@ -235,3 +235,7 @@
 .edit-update-link .quantity-save{
   display: initial;
 }
+.disable-place-order{
+  opacity: 0.6;
+  cursor: default;
+}

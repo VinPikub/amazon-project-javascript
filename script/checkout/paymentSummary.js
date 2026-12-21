@@ -1,6 +1,8 @@
         import {cart} from "../../data/cartoop.js";
         import { formatCurrency } from "../utils/money.js";
-
+        import { addOrder } from "../../data/orderCart.js";
+        import { renderOrderSummary } from "./orderSummary.js";
+        
         export function renderPaymentSummary()
         {
             let selectPaymentSummary = document.querySelector('.payment-summary');
@@ -46,7 +48,17 @@
             selectPaymentSummary.innerHTML = paymentHtml;
 
             let selectplaceOrder = document.querySelector('.place-order-js');
-
+            if(items === 0)
+            {
+                selectplaceOrder.disabled = true;
+                selectplaceOrder.classList.add('disable-place-order');
+            }
+            else
+            {
+                selectplaceOrder.disabled = false;
+                selectplaceOrder.classList.remove('disable-place-order');
+            }
+            
             selectplaceOrder.addEventListener('click', async () => {
                 try{
                         let response = await fetch('https://supersimplebackend.dev/orders', {
@@ -55,17 +67,22 @@
                             'Content-Type': 'application/json'
                         },
                         body: JSON.stringify({
-                            cart : cart.cartItems.map((cartItem) => {
-                                return {    
-                                    productId : cartItem.id,
-                                    quantity : cartItem.count,
-                                    deliveryOptionId : cartItem.deliveryId
-                                }
+                            cart: cart.cartItems.map((cartItem) => {
+                                return {
+                                    productId: cartItem.id,
+                                    quantity: cartItem.count,
+                                    deliveryOptionId: cartItem.deliveryId
+                                };
                             })
                         })
-                    });
-                    addOrder(response);
-                    cart.removeCartItem();
+                        });
+                        const order = await response.json();
+                        addOrder(order);
+                        cart.cartItems = [];
+                        cart.saveToLocal();
+
+                        renderOrderSummary();
+                        renderPaymentSummary();
                 }
                 catch(error){
                     console.log('Something wrong happened. Try again!');

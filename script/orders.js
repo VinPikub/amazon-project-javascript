@@ -10,9 +10,6 @@ loadProducts(loadOrderPage); //passing a function or callback
 function loadOrderPage()
 {
     loadAmazonHeader();
-    //{id: 'c12e8155-1f51-482e-95f5-2423c3c3c599', orderTime: '2026-12-20T06:05:47.442Z', totalCostCents: 2305, products: Array(1)}
-    //{productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d', quantity: 1, estimatedDeliveryTime: '2026-12-27T06:05:47.442Z', variation: null}
-
     let selectOrderGrid = document.querySelector('.orders-grid');
     let ordersStr = '';
 
@@ -73,7 +70,7 @@ function loadOrderPage()
                                     </div>
 
                                     <div class="product-actions">
-                                        <a href="tracking.html?orderId=${order.id}&porductId=${product.productId}">
+                                        <a href="tracking.html?orderId=${order.id}&productId=${product.productId}">
                                             <button class="track-package-button button-secondary">
                                                 Track package
                                             </button>

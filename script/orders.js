@@ -3,6 +3,7 @@ import { getProduct, loadProducts } from "../data/products.js";
 import {loadAmazonHeader} from "./AmazonHeader/header.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { formatCurrency } from "./utils/money.js";
+import { cart } from "../data/cartoop.js";
 
 loadProducts(loadOrderPage); //passing a function or callback
 
@@ -65,14 +66,14 @@ function loadOrderPage()
                                         <div class="product-quantity">
                                             Quantity: ${product.quantity}
                                         </div>
-                                        <button class="buy-again-button button-primary">
+                                        <button class="buy-again-button button-primary" data-product-id= "${product.productId}">
                                             <img class="buy-again-icon" src="images/icons/buy-again.png">
                                             <span class="buy-again-message">Buy it again</span>
                                         </button>
                                     </div>
 
                                     <div class="product-actions">
-                                        <a href="tracking.html">
+                                        <a href="tracking.html?orderId=${order.id}&porductId=${product.productId}">
                                             <button class="track-package-button button-secondary">
                                                 Track package
                                             </button>
@@ -81,6 +82,35 @@ function loadOrderPage()
                                     `;
         });
         return orderProductsStr;
+    }
+
+    let selectBuyAgain = document.querySelectorAll('.buy-again-button');
+    selectBuyAgain.forEach((buy) => {
+        buy.addEventListener('click', () => {
+            const id = buy.dataset.productId;
+            let timeId = localStorage.getItem('timeId') || undefined;
+            if(timeId)
+                clearTimeout(timeId);
+
+            timeId = setTimeout(() => {
+                buy.classList.remove('show-buy-added');
+                loadOrderPage();
+            }, 2000);
+
+            buy.classList.add('show-buy-added');
+            showBuyAdded();
+            cart.addToCart(id, 1); 
+            loadAmazonHeader();
+            localStorage.setItem('timeId', timeId);
+        });
+    });
+
+    function showBuyAdded()
+    {
+            let selectShowBuyAdded = document.querySelector('.show-buy-added');
+            selectShowBuyAdded.innerHTML =  `
+                                                <div>&check; Added</div>
+                                            `;
     }
 
     function formatDate(orderTime)

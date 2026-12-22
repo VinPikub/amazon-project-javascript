@@ -14,7 +14,7 @@ export function loadAmazonHeader()
                                     </div>
 
                                     <div class="amazon-header-middle-section">
-                                        <input class="search-bar" type="text" placeholder="Search">
+                                        <input class="search-bar search-bar-js" type="text" placeholder="Search">
 
                                         <button class="search-button">
                                         <img class="search-icon" src="images/icons/search-icon.png">
@@ -38,4 +38,20 @@ export function loadAmazonHeader()
 
     let selectCartQuantity = document.querySelector('.cart-quantity');
     selectCartQuantity.innerHTML = cartQuantity;
+
+    let searchBar = document.querySelector('.search-bar-js');
+    let parameter;
+
+    let searchButton = document.querySelector('.search-button');
+    searchButton.addEventListener('click', () => {
+        parameter = searchBar.value;
+        if(parameter !== '')
+        {
+            window.location.href = `amazon.html?search=${parameter}`;
+        }
+        else
+        {
+            window.location.href = 'amazon.html';
+        }
+    });
 }

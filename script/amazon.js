@@ -9,7 +9,25 @@
             loadAmazonHeader();
             let str = '';
             let selectgrid = document.querySelector('.products-grid');
-            products.forEach((item) => {
+
+            let url = new URL(window.location.href);
+            const parameter = url.searchParams.get('search');
+            let filteredProducts = products;
+
+            if(parameter)
+            {
+                filteredProducts = products.filter((product) => {
+                    return product.name.includes(parameter);
+                });
+                if(filteredProducts.length === 0)
+                {
+                    filteredProducts = products.filter((product) => {
+                        return product.keywords.includes(parameter);
+                    })
+                }
+            }
+
+            filteredProducts.forEach((item) => {
                 str += `<div class="product-container">
                         <div class="product-image-container">
                             <img class="product-image"

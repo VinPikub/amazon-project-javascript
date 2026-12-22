@@ -1,9 +1,9 @@
 import {orders, orderDeliveryDate} from "../data/orderCart.js";
 import { getProduct, loadProducts } from "../data/products.js";
 import {loadAmazonHeader} from "./AmazonHeader/header.js";
-import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { formatCurrency } from "./utils/money.js";
 import { cart } from "../data/cartoop.js";
+import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
 loadProducts(loadOrderPage); //passing a function or callback
 
@@ -47,7 +47,8 @@ function loadOrderPage()
     {
         let orderProductsStr = '';
         order.products.forEach((product) => {
-                const arrivingDate = orderDeliveryDate(order.orderTime, product.estimatedDeliveryTime);
+                const arrivingTime = orderDeliveryDate(order.orderTime, product.estimatedDeliveryTime);
+                const arrivingDate = formatDate(arrivingTime);
                 const productObject = getProduct(product.productId);
                 orderProductsStr += `
                                     <div class="product-image-container">
@@ -110,9 +111,9 @@ function loadOrderPage()
                                             `;
     }
 
-    function formatDate(orderTime)
+    function formatDate(Time)
     {
-        let date = dayjs(orderTime);
+        let date = dayjs(Time);
         return date.format('MMMM D');
     }
 }

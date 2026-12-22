@@ -28,5 +28,25 @@ export function orderDeliveryDate(orderTime, deliveryTime)
         }       
         order = order.add(1, 'days');
     }
-    return deliveryDate.format('MMMM D');
+    return deliveryDate;
+}
+
+export function getOrder(id)
+{
+    let obj;
+    orders.forEach((order) => {
+        if(order.id === id)
+            obj = order;
+    });
+    return obj;
+}
+
+export function getOrderedProduct(order, productId)
+{
+    let obj;
+    order.products.forEach((product) => {
+        if(product.productId === productId)
+            obj = product;
+    });
+    return obj;
 }
